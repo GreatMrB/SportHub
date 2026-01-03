@@ -1,0 +1,285 @@
+
+/* src/index.css или src/App.css */
+
+/* Сброс стилей */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Общие стили для темного фона */
+body {
+    background-color: #121212; /* Темный, почти черный фон */
+    color: #f0ff80; /* Светлый текст по умолчанию */
+    font-family: Arial, sans-serif;
+}
+
+/* Стили для ссылок, чтобы они не были синими */
+a {
+    color: #00ff88; /* Яркий акцентный цвет */
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #00e077;
+}
+
+/* Настройка контейнера приложения */
+.App {
+    min-height: 100vh; /* Гарантирует, что фон займет всю высоту */
+    padding-bottom: 50px; /* Отступ для футера, чтобы контент не скрывался */
+}
+
+/* Стили для футера */
+footer {
+    background-color: #222;
+    color: #bbb;
+    text-align: center;
+    padding: 10px;
+    position: fixed; /* Прикрепляем к низу */
+    bottom: 0;
+    width: 100%;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Стили для Sidebar.jsx */
+.sidebar {
+    background-color: #1e1e1e;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    height: fit-content; /* Чтобы панель не растягивалась на всю высоту, если контента мало */
+    margin-top: 50px; /* Отступ сверху, чтобы выровнять с основным контентом */
+}
+
+.sidebar h3 {
+    color: #00ff88;
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.announcement-item {
+    border-left: 3px solid #555;
+    padding-left: 10px;
+    margin-bottom: 15px;
+}
+
+.announcement-item p {
+    font-size: 1em;
+    color: #f0f0f0;
+    margin: 0;
+}
+
+.announcement-date {
+    font-size: 0.9em;
+    color: #aaa;
+}
+
+.full-schedule-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: #00ff88;
+    color: #111;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 10px;
+}
+
+.full-schedule-btn:hover {
+    background-color: #00e077;
+}
+/* Стили для макета HomeContent.jsx */
+.home-grid {
+    display: grid;
+    /* Устанавливаем две колонки: 
+       main-content занимает 3 части, sidebar — 1 часть */
+    grid-template-columns: 3fr 1fr;
+    gap: 30px; /* Расстояние между колонками */
+}
+
+/* Адаптивность: На экранах меньше 900px переключаемся на одну колонку */
+@media (max-width: 900px) {
+    .home-grid {
+        /* Обе колонки занимают 100% ширины */
+        grid-template-columns: 1fr;
+    }
+    
+    .sidebar {
+        margin-top: 30px; /* Отделяем боковую панель снизу */
+    }
+}
+/* src/App.css (Стили для заголовков) */
+
+h1, h2, h3 {
+    color: #f0f0f0; /* Базовый светлый цвет */
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* Стиль для H1 (Самый главный заголовок, который выводится на главной странице) */
+h1 {
+    font-size: 2.8em; 
+    text-transform: uppercase;
+    color: #00ff88; /* Акцентный цвет для максимального внимания */
+    border-bottom: 3px solid #333; /* Подчеркивание для отделения от шапки */
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+
+/* Стиль для H2 (Заголовки разделов, например, "Приветствуем на сайте!", "Расписание матчей") */
+h2 {
+    font-size: 2em;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #e0e0e0;
+    margin-bottom: 25px;
+    position: relative;
+    padding-left: 20px;
+}
+
+/* Добавление декоративного элемента для H2 */
+h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 100%;
+    width: 5px;
+    background-color: #ff4500; /* Яркий оранжевый/красный акцент */
+    border-radius: 2px;
+}
+
+/* Стиль для H3 (Внутренние заголовки, например, "Свежие новости" или в Sidebar) */
+h3 {
+    font-size: 1.4em;
+    color: #00ff88;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Дополнительно: Немного отформатируем текст (p) */
+p {
+    line-height: 1.6;
+    color: #ccc;
+    margin-bottom: 15px;
+}
+
+/* src/App.css (Стили для About.jsx) */
+
+.mission-grid {
+    display: grid;
+    /* Три колонки одинаковой ширины */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+    margin-bottom: 50px;
+}
+
+.mission-card {
+    background-color: #1e1e1e;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    border-top: 4px solid #ff4500; /* Яркий верхний акцент */
+}
+
+.mission-card h3 {
+    color: #00ff88;
+    margin-top: 0;
+}
+
+.mission-card p {
+    color: #ccc;
+    font-size: 0.95em;
+}
+
+
+/* Стили для AdBlock.jsx */
+
+.ad-block {
+    background-color: #ff4500; /* Яркий, привлекающий внимание оранжевый/красный */
+    color: #111; /* Темный текст на ярком фоне */
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px; /* Отступ от остального контента Sidebar */
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+    animation: pulse 1.5s infinite; /* Простая анимация для привлечения внимания */
+}
+
+/* Ключевые кадры для анимации */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+.ad-block h4 {
+    color: #111;
+    font-size: 1.1em;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.ad-block p {
+    color: #111;
+    font-weight: 500;
+    margin-bottom: 15px;
+    font-size: 0.95em;
+}
+
+.ad-link {
+    display: inline-block;
+    padding: 8px 15px;
+    background-color: #111;
+    color: #00ff88; /* Яркий акцентный цвет на кнопке */
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.ad-link:hover {
+    background-color: #333;
+}
+
+/* Стили для кнопок фильтрации */
+
+.filter-buttons {
+    margin-top: 15px;
+    margin-bottom: 25px;
+    display: flex; /* Выравнивание кнопок в ряд */
+    gap: 10px;
+    /* Ограничиваем ширину контейнера, если нужно */
+}
+
+.filter-buttons button {
+    background-color: #2a2a2a;
+    color: #ccc;
+    border: 1px solid #444;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.filter-buttons button:hover {
+    background-color: #383838;
+}
+
+/* Стиль для АКТИВНОЙ (выбранной) кнопки */
+.filter-buttons button.active {
+    background-color: #00ff88; /* Акцентный цвет */
+    color: #111; /* Темный текст на акценте */
+    border-color: #00ff88;
+    font-weight: bold;
+}
